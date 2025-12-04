@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. B. Bhanu Sankar | Academic Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-blue: #1a5f7a;
+            --accent-gold: #d4af37;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --card-light: #ffffff;
+            --card-dark: #16213e;
+            --text-dark: #2d3748;
+            --text-light: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .academic-header {
+            background: linear-gradient(rgba(26, 95, 122, 0.95), rgba(26, 95, 122, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--accent-gold);
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), #2a9d8f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* If no photo is loaded, show icon */
+        .profile-image i {
+            font-size: 4rem;
+            color: white;
+        }
+
+        .academic-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .academic-header h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.7rem 1.2rem;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Navigation */
+        .academic-nav {
+            background-color: rgba(255, 255, 255, 0.98);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .dark-mode .academic-nav {
+            background-color: rgba(26, 26, 46, 0.98);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-blue);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        /* Content Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            color: var(--accent-blue);
+            padding-bottom: 0.7rem;
+        }
+
+        .dark-mode .section-title {
+            color: var(--accent-gold);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background: var(--accent-gold);
+            left: 0;
+            bottom: 0;
+        }
+
+        /* Profile Summary */
+        .profile-summary {
+            background-color: var(--card-light);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        .dark-mode .profile-summary {
+            background-color: var(--card-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-summary p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Education & Experience */
+        .timeline-container {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--accent-blue);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            border: 3px solid var(--accent-blue);
+        }
+
+        .timeline-year {
+            font-weight: 600;
+            color: var(--accent-blue);
+            background: rgba(26, 95, 122, 0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-mode .timeline-year {
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: inherit;
+            opacity: 0.9;
+        }
+
+        /* Publications */
+        .publications-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .publication-card {
+            background-color: var(--card-light);
+            padding: 1.8rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        .dark-mode .publication-card {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .publication-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .pub-number {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .pub-category {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .pub-category {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Awards & Skills */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .award-card {
+            background-color: var(--card-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+        }
+
+        .dark-mode .award-card {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .award-card i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(26, 95, 122, 0.1);
+            color: var(--accent-blue);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .dark-mode .skill-tag {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .dark-mode .skill-tag:hover {
+            background: var(--accent-gold);
+            color: var(--dark-bg);
+        }
+
+        /* Personal Details */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .detail-item {
+            background-color: var(--card-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .dark-mode .detail-item {
+            background-color: var(--card-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .detail-item h4 {
+            color: var(--accent-blue);
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+
+        .dark-mode .detail-item h4 {
+            color: var(--accent-gold);
+        }
+
+        /* Declaration */
+        .declaration {
+            background-color: var(--card-light);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--accent-gold);
+            margin-top: 2rem;
+            font-style: italic;
+            transition: var(--transition);
+        }
+
+        .dark-mode .declaration {
+            background-color: var(--card-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .signature {
+            margin-top: 2rem;
+            text-align: right;
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .dark-mode .signature {
+            color: var(--accent-gold);
+        }
+
+        /* Footer */
+        .academic-footer {
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-bar {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .academic-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .profile-image {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: inherit;
+                flex-direction: column;
+                padding: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                z-index: 100;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .profile-summary, .declaration {
+                padding: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .academic-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .academic-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            .profile-image {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="academic-header">
+        <div class="container">
+            <div class="profile-image">
+                <!-- CHANGE THIS LINE: Replace with your photo -->
+                <!-- <img src="your-photo.jpg" alt="Dr. B. Bhanu Sankar"> -->
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h1>Dr. B. Bhanu Sankar</h1>
+            <h2>Assistant Professor (Part-Time) | Researcher | Consultant</h2>
+            
+            <div class="contact-bar">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>bhanusankankarbitra123@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>7981808379</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Rajavolu Post, Cherukupalli Mandal, Bapatla District, AP – 522259</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="academic-nav">
+        <div class="container nav-container">
+            <div class="logo">Academic Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#personal">Personal</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Profile Summary -->
+        <section id="profile">
+            <h2 class="section-title">Profile Summary</h2>
+            <div class="profile-summary">
+                <p>Dedicated academician and researcher with expertise in Pedagogy of English, Educational Psychology, ICT in Education, and Teacher Training. Holds a Ph.D. in Education (2024) with a strong record of research publications, conference participation, and academic service.</p>
+                <p>Founder of JournIQ Research Consultancy. Recognized with prestigious awards for academic excellence including the Best Researcher Award 2025 (APMPA) and Dr. APJ Abdul Kalam National Award 2025 (SPLTO).</p>
+                <p>Committed to advancing educational methodologies through research, innovation, and effective teaching practices.</p>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2 class="section-title">Educational Qualifications</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3>Ph.D. in Education</h3>
+                        <p>Acharya Nagarjuna University</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-content">
+                        <h3>M.Ed.</h3>
+                        <p>Acharya Nagarjuna University (80%)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2014</div>
+                    <div class="timeline-content">
+                        <h3>M.A. English</h3>
+                        <p>Acharya Nagarjuna University (57%)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2011</div>
+                    <div class="timeline-content">
+                        <h3>M.Sc. Electronics</h3>
+                        <p>Bapatla Engineering College (72%)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2009</div>
+                    <div class="timeline-content">
+                        <h3>B.Sc. (MECs)</h3>
+                        <p>SVRM College, Nagaram (68%)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2006</div>
+                    <div class="timeline-content">
+                        <h3>Intermediate (MPC)</h3>
+                        <p>MRR & AVS Jr College, Bhattiprolu (65%)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2004</div>
+                    <div class="timeline-content">
+                        <h3>S.S.C</h3>
+                        <p>TMR High School, Bhattiprolu (62%)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-year">2015–2024</div>
+                    <div class="timeline-content">
+                        <h3>Assistant Professor (Part-Time), Pedagogy of English</h3>
+                        <p>KSK College of Education, Bhattiprolu</p>
+                        <ul style="margin-top: 1rem; padding-left: 1.2rem;">
+                            <li>Taught Pedagogy of English and Educational Psychology</li>
+                            <li>Conducted micro-teaching, ICT-based practice teaching, and internships</li>
+                            <li>Guided lesson planning and instructional strategies</li>
+                            <li>Mentored trainee teachers and supported academic development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section id="publications">
+            <h2 class="section-title">Research Publications</h2>
+            <div class="publications-container">
+                <div class="publication-card">
+                    <div class="pub-number">1</div>
+                    <h3>A Study on ICT Awareness of Undergraduate Students</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">2</div>
+                    <h3>A Study on Attitude Towards ICT of Undergraduate Students</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">3</div>
+                    <h3>ICT Awareness and Attitude Towards ICT – A Relational Study</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">4</div>
+                    <h3>Impact of Digital Pedagogy on English Language Learning Among B.Ed. Students</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">5</div>
+                    <h3>Classroom Communication Competence of Trainee Teachers</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">6</div>
+                    <h3>Psychological Well-Being and Academic Motivation of Undergraduate Students</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">7</div>
+                    <h3>Effectiveness of Multimedia Tools in Teaching English Grammar at Secondary Level</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">8</div>
+                    <h3>Attitude of Pre-Service Teachers Towards Online Teaching Platforms Post-COVID</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">9</div>
+                    <h3>Reading Habits and Digital Distractions Among College Students in Guntur District</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">10</div>
+                    <h3>Influence of Teacher Personality on Classroom Management Skills</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">11</div>
+                    <h3>ICT-Integrated Lesson Plans for Student Engagement in English Classrooms</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">12</div>
+                    <h3>Emotional Intelligence and Teaching Effectiveness Among Secondary School Teachers</h3>
+                </div>
+                <div class="publication-card">
+                    <div class="pub-number">13</div>
+                    <h3>Correlation Between Study Habits and Academic Achievement of Rural Intermediate Students</h3>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--accent-blue); margin-bottom: 1.5rem; font-size: 1.4rem;">Current Research Projects</h3>
+                <div class="publication-card">
+                    <h4>Gender Narratives in Local Folklore and Oral Traditions of Guntur: A Feminist Interpretation</h4>
+                </div>
+                <div class="publication-card">
+                    <h4>Mental Health Among 9th Class Secondary School Students in Guntur District</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards & Conferences -->
+        <section id="awards">
+            <h2 class="section-title">Awards & Conferences</h2>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Best Researcher Award – 2025</h3>
+                    <p>APMPA</p>
+                </div>
+                <div class="award-card">
+                    <i class="fas fa-medal"></i>
+                    <h3>Dr. APJ Abdul Kalam National Award – 2025</h3>
+                    <p>SPLTO</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--accent-blue); margin-bottom: 1.5rem; font-size: 1.4rem;">Seminars, Conferences & Workshops</h3>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h4>Psychological Competencies for Global Youth Conference</h4>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h4>Psychological Capital Conference</h4>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-content">
+                            <h4>Resource Person - NEP 2020 Seminar</h4>
+                            <p>Acharya Nagarjuna University</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-content">
+                            <h4>Psychological Counselling Workshop</h4>
+                            <p>Acharya Nagarjuna University</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-content">
+                            <h4>Skill Development Conference</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Achievements -->
+        <section id="skills">
+            <h2 class="section-title">Skills & Achievements</h2>
+            <h3 style="margin-bottom: 1rem; color: var(--accent-blue);">Professional Skills</h3>
+            <div class="skills-container">
+                <span class="skill-tag">Pedagogy of English</span>
+                <span class="skill-tag">Educational Psychology</span>
+                <span class="skill-tag">ICT in Education</span>
+                <span class="skill-tag">Curriculum Development</span>
+                <span class="skill-tag">Academic Counselling</span>
+                <span class="skill-tag">Research Writing & Publication</span>
+                <span class="skill-tag">Classroom Communication</span>
+                <span class="skill-tag">Student Mentoring</span>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--accent-blue);">Achievements</h3>
+                <div class="skills-container">
+                    <span class="skill-tag">Basic Scout Master Training</span>
+                    <span class="skill-tag">NSS Participation</span>
+                    <span class="skill-tag">Founder, JournIQ Research Consultancy</span>
+                    <span class="skill-tag">Active in Scouts & Guides</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Details -->
+        <section id="personal">
+            <h2 class="section-title">Personal Details</h2>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <h4>Full Name</h4>
+                    <p>Dr. B. Bhanu Sankar</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Father's Name</h4>
+                    <p>Bitra Koteswara Rao</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Mother's Name</h4>
+                    <p>Sujatha</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Spouse</h4>
+                    <p>Baby Sarojini</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Date of Birth</h4>
+                    <p>14-08-1989</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Community</h4>
+                    <p>BC-B (Padmasali)</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Religion</h4>
+                    <p>Hindu</p>
+                </div>
+                <div class="detail-item">
+                    <h4>Languages Known</h4>
+                    <p>English, Telugu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Declaration -->
+        <section>
+            <div class="declaration">
+                <h3 style="color: var(--accent-blue); margin-bottom: 1.5rem;">Declaration</h3>
+                <p>I hereby declare that all information provided above is true and correct to the best of my knowledge.</p>
+                <div class="signature">
+                    <p>Dr. B. Bhanu Sankar</p>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Assistant Professor | Researcher</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="academic-footer">
+        <div class="container">
+            <div class="footer-logo">Dr. B. Bhanu Sankar</div>
+            <p>Academician | Researcher | Consultant</p>
+            
+            <div class="footer-contact">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>dr.bhanusankar@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>7981808379</span>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 Dr. B. Bhanu Sankar. All rights reserved.</p>
+                <p style="margin-top: 0.5rem;">Portfolio designed for academic and professional presentation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active nav link
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
